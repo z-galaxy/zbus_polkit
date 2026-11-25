@@ -313,6 +313,29 @@ pub trait Authority {
         identity: &Identity<'_>,
     ) -> zbus::Result<()>;
 
+    /// Method for authentication agents to invoke on successful authentication, intended only for
+    /// use by a privileged helper process internal to polkit. This method will fail unless a
+    /// sufficiently privileged caller invokes it. It's what polkit's socket-activated
+    /// authentication agent helper calls, since polkit 127.
+    ///
+    /// # Arguments
+    ///
+    /// * `cookie` - The cookie that identifies the authentication.
+    /// * `identity` - The identity that was authenticated.
+    /// * `subject` - The authentication agent's process, as a `unix-process` subject, whose uid is
+    ///   that of the agent's user, as the `uid` of `AuthenticationAgentResponse2()` is. polkit 127
+    ///   and 128 read the subject without the file descriptors of the call, so they ignore a pidfd
+    ///   and need the `pid` and `start-time`, as [`Subject::new_for_pid`] makes them: a subject
+    ///   that [`Subject::new_for_owner`] makes, which has only a pidfd, is refused for its missing
+    ///   `pid`. polkit opens a pidfd for the PID itself, and refuses the call if the process is
+    ///   gone, or if the subject is of another kind.
+    fn authentication_agent_response3(
+        &self,
+        cookie: &str,
+        identity: &Identity<'_>,
+        subject: &Subject<'_>,
+    ) -> zbus::Result<()>;
+
     /// Cancels an authorization check.
     ///
     /// # Arguments
