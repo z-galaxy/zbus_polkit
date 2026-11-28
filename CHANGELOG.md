@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## 7.1.0 - 2026-11-28
+
+### ✨ Added
+- Add CheckAuthorizationFlags::ALWAYS_CHECK, to have the authority check its policy for a root
+  subject too, rather than authorize it outright. polkit honours it from version 125 on.
+- Add AuthorityProxy::authentication_agent_response3, to answer the authority as polkit's
+  socket-activated agent helper does from polkit 127 on, with the agent's process as a subject.
+
 ## 7.0.0 - 2026-11-21
 
 ### ✨ Added
