@@ -521,7 +521,7 @@ dependencies = [
 
 [[package]]
 name = "zbus_polkit"
-version = "7.0.0"
+version = "7.1.0"
 dependencies = [
  "bitflags",
  "byteorder",
