@@ -526,7 +526,6 @@ dependencies = [
  "bitflags",
  "byteorder",
  "futures-util",
- "rustix",
  "serde",
  "serde_json",
  "serde_repr",
