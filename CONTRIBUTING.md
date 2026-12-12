@@ -98,15 +98,28 @@ your changes. If anything does not pass, typically it will be easier to iterate 
 than waiting for the CI servers to run tests for you.
 
 ```sh
-# Run the full test suite, including doc tests.
+# Run the full test suite, including doc tests, with each set of features that CI tests: the
+# default ones (zbus's default runtime and the `agent` feature), Tokio alone, and all of them.
+cargo test
+cargo test --no-default-features --features tokio
 cargo test --all-features
 ```
 
 The `Authority` tests in `tests/authority.rs` talk to the polkit daemon when one is answering on
 the system bus, and to an in-process mock of the same interface when there is none. Set
 `ZBUS_POLKIT_MOCK` to use the mock even where a daemon is running, and `ZBUS_POLKIT_REQUIRE_REAL`
-to turn a missing daemon into a failure rather than a fallback. CI sets both, in separate runs, so
-that each backend is covered.
+to turn a missing daemon into a failure rather than a fallback. CI runs the tests above against a
+daemon, with `ZBUS_POLKIT_REQUIRE_REAL` set, and the `Authority` tests once more against the mock,
+for the checks that only the mock can make:
+
+```sh
+ZBUS_POLKIT_MOCK=1 cargo test --all-features --test authority
+```
+
+With `ZBUS_POLKIT_REQUIRE_REAL` set, the test of the `Changed` signal also fails where it can't
+write a rules file to `/etc/polkit-1/rules.d`, which it does to have the daemon reload and emit the
+signal. CI hands that directory to the user that runs the tests, on a runner that it throws away
+afterwards, so leave the variable unset on your own machine.
 
 Also please ensure that code is formatted correctly by running:
 
@@ -114,10 +127,12 @@ Also please ensure that code is formatted correctly by running:
 cargo +nightly fmt --all
 ```
 
-and clippy doesn't see anything wrong with the code:
+and clippy doesn't see anything wrong with the code, with the same sets of features:
 
 ```sh
-cargo clippy -- -D warnings
+cargo clippy --all-targets -- -D warnings
+cargo clippy --all-targets --no-default-features --features tokio -- -D warnings
+cargo clippy --all-targets --all-features -- -D warnings
 ```
 
 Please note that there are times when clippy is wrong and you know what you are doing. In such
