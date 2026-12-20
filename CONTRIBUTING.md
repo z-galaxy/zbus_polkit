@@ -166,7 +166,7 @@ The two do not conflict: `gimoji` installs a `prepare-commit-msg` hook, while th
 ## Conduct
 
 In all zbus-related forums, we follow the [Rust Code of Conduct][rust-code-of-conduct]. For
-escalation or moderation issues please contact Zeeshan (zeeshanak@gnome.org) instead of the Rust
+escalation or moderation issues please contact Zeeshan (zeenix@z-gala.xyz) instead of the Rust
 moderation team.
 
 [atomic-commits]: https://www.aleksandrhovhannisyan.com/blog/atomic-git-commits/
