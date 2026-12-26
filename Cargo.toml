@@ -21,6 +21,10 @@ tokio = ["zbus/tokio"]
 # Being an authentication agent takes zbus's object server, which nothing else here needs.
 agent = ["zbus/service"]
 
+[lints.clippy]
+# Use `<module>/mod.rs` when a module has submodules in separate files.
+self_named_module_files = "warn"
+
 [dependencies]
 zbus = { version = "6.5.0", default-features = false, features = [
     "proxy",
